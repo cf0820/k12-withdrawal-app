@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review &amp; Sign | Oro Grande School District</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Oro Grande School District</h1>
+    <span>Student Withdrawal</span>
+</header>
+<div class="accent-bar"></div>
+
+<main>
+    <div class="card card--wide">
+        <h2>Review &amp; Sign</h2>
+        <p class="subtitle">Please review all information carefully before signing. This cannot be undone.</p>
+
+        <div class="detail-section">
+            <div class="section-heading">Student Information</div>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <div class="label">Name</div>
+                    <div class="value">{{ stu_name }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">Date of Birth</div>
+                    <div class="value">{{ stu_dob }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">Grade</div>
+                    <div class="value">{{ stu_grade }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">School</div>
+                    <div class="value">{{ school_name }}</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-section">
+            <div class="section-heading">Withdrawal Details</div>
+            <div class="detail-grid">
+                <div class="detail-item">
+                    <div class="label">Exit Date</div>
+                    <div class="value">{{ exit_date }}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">Exit Reason</div>
+                    <div class="value">{{ exit_reason_label }}</div>
+                </div>
+                {% if reason_for_leaving %}
+                <div class="detail-item full-width">
+                    <div class="label">Additional Notes</div>
+                    <div class="value">{{ reason_for_leaving }}</div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="disclaimer-box">
+            By signing below, I confirm that the information above is accurate and that I am authorizing
+            the withdrawal of my student from {{ school_name }}. I understand this action will be processed
+            by district enrollment staff and cannot be reversed through this form.
+        </div>
+
+        <form action="/confirm" method="post">
+            <input type="hidden" name="schoolcode" value="{{ schoolcode }}">
+            <input type="hidden" name="stu_id" value="{{ stu_id }}">
+            <input type="hidden" name="stu_name" value="{{ stu_name }}">
+            <input type="hidden" name="stu_grade" value="{{ stu_grade }}">
+            <input type="hidden" name="stu_dob" value="{{ stu_dob }}">
+            <input type="hidden" name="exit_date" value="{{ exit_date }}">
+            <input type="hidden" name="exit_reason" value="{{ exit_reason }}">
+            <input type="hidden" name="reason_for_leaving" value="{{ reason_for_leaving }}">
+
+            <div class="sig-row">
+                <div class="field">
+                    <label for="signature">Electronic Signature (Full Name)</label>
+                    <input type="text" id="signature" name="signature"
+                           placeholder="Type your full name" required>
+                </div>
+                <div class="field">
+                    <label for="sig_date">Date</label>
+                    <input type="date" id="sig_date" name="sig_date"
+                           value="{{ today }}" readonly>
+                </div>
+            </div>
+
+            <div class="section-heading" style="margin-top: 1.5rem;">Document Copy</div>
+            <div class="checkbox-row" style="margin-bottom: 0.75rem;">
+                <input type="checkbox" id="parent_copy" name="parent_copy" value="yes">
+                <label for="parent_copy" style="font-weight: normal; margin-bottom: 0;">
+                    I would like to receive a copy of the withdrawal form by email.
+                </label>
+            </div>
+            <div class="field" id="parent_email_field" style="display: none;">
+                <label for="parent_email">Email Address</label>
+                <input type="email" id="parent_email" name="parent_email"
+                       placeholder="your@email.com">
+            </div>
+
+            <div class="checkbox-row">
+                <input type="checkbox" id="confirmed" name="confirmed" value="yes" required>
+                <label for="confirmed" style="font-weight: normal; margin-bottom: 0;">
+                    I have reviewed the information above and authorize this withdrawal request.
+                </label>
+            </div>
+
+            <button type="submit">Submit Withdrawal Request</button>
+        </form>
+
+        <a href="/" class="back-link">← Cancel and start over</a>
+    </div>
+</main>
+
+<footer>
+    &copy; Oro Grande School District &mdash; Confidential
+</footer>
+
+<script>
+    document.getElementById('parent_copy').addEventListener('change', function () {
+        var emailField = document.getElementById('parent_email_field');
+        var emailInput = document.getElementById('parent_email');
+        if (this.checked) {
+            emailField.style.display = 'block';
+            emailInput.required = true;
+        } else {
+            emailField.style.display = 'none';
+            emailInput.required = false;
+            emailInput.value = '';
+        }
+    });
+</script>
+
+</body>
+</html>

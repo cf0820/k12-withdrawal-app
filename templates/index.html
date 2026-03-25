@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Withdrawal | Oro Grande School District</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Oro Grande School District</h1>
+    <span>Student Withdrawal</span>
+</header>
+<div class="accent-bar"></div>
+
+<main>
+    <div class="card">
+        <h2>Withdrawal Request</h2>
+        <p class="subtitle">Select your school and enter the student's ID number to begin.</p>
+
+        {% if error %}
+        <div class="error-box">{{ error }}</div>
+        {% endif %}
+
+        <form action="/student" method="post">
+            <div class="field">
+                <label for="schoolcode">School</label>
+                <div class="select-wrap">
+                    <select id="schoolcode" name="schoolcode" required>
+                        <option disabled selected value>— Select a school —</option>
+                        <option value="100">Oro Grande Elementary</option>
+                        <option value="300">Riverside Prep Elementary</option>
+                        <option value="302">Riverside Prep Middle</option>
+                        <option value="301">Riverside Prep High</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="stu_id">Student ID</label>
+                <input type="text" id="stu_id" name="stu_id" placeholder="9-digit student ID" maxlength="9" required>
+                <p class="field-hint">Enter the student's 9-digit Aeries ID number.</p>
+            </div>
+
+            <button type="submit">Look Up Student</button>
+        </form>
+    </div>
+</main>
+
+<footer>
+    &copy; Oro Grande School District &mdash; Confidential
+</footer>
+
+</body>
+</html>

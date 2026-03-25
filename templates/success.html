@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Withdrawal Submitted | Oro Grande School District</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .success-icon {
+            width: 56px;
+            height: 56px;
+            background: #6F263D;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+        }
+
+        .success-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: #fff;
+            fill: none;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .card.card--center {
+            text-align: center;
+            max-width: 460px;
+        }
+
+        .card.card--center h2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .card.card--center p.subtitle {
+            margin-bottom: 1.5rem;
+        }
+
+        .summary-box {
+            background: #f9f6f7;
+            border: 1px solid #e4d4d8;
+            border-radius: 4px;
+            padding: 1rem 1.25rem;
+            text-align: left;
+            margin-bottom: 1.75rem;
+        }
+
+        .summary-box .info-item {
+            margin-bottom: 0.6rem;
+        }
+
+        .summary-box .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .redirect-notice {
+            font-size: 0.85rem;
+            color: #8A8D8F;
+            margin-top: 1.25rem;
+        }
+
+        .redirect-notice span {
+            font-weight: 700;
+            color: #6F263D;
+        }
+
+        .progress-bar-wrap {
+            height: 4px;
+            background: #e4d4d8;
+            border-radius: 2px;
+            margin-top: 0.75rem;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 100%;
+            background: #6F263D;
+            border-radius: 2px;
+            transition: width linear;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Oro Grande School District</h1>
+    <span>Student Withdrawal</span>
+</header>
+<div class="accent-bar"></div>
+
+<main>
+    <div class="card card--center">
+        <div class="success-icon">
+            <svg viewBox="0 0 24 24">
+                <polyline points="20 6 9 17 4 12"/>
+            </svg>
+        </div>
+
+        <h2>Withdrawal Submitted</h2>
+        <p class="subtitle">The withdrawal request has been received and will be processed by enrollment staff.</p>
+
+        <div class="summary-box">
+            <div class="info-item">
+                <div class="label">Student</div>
+                <div class="value">{{ stu_name }}</div>
+            </div>
+            <div class="info-item">
+                <div class="label">School</div>
+                <div class="value">{{ school_name }}</div>
+            </div>
+            <div class="info-item">
+                <div class="label">Exit Date</div>
+                <div class="value">{{ exit_date }}</div>
+            </div>
+            <div class="info-item">
+                <div class="label">Signed By</div>
+                <div class="value">{{ signature }}</div>
+            </div>
+        </div>
+
+        <p class="redirect-notice">
+            Returning to the home page in <span id="countdown">10</span> seconds&hellip;
+        </p>
+        <div class="progress-bar-wrap">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+    </div>
+</main>
+
+<footer>
+    &copy; Oro Grande School District &mdash; Confidential
+</footer>
+
+<script>
+    var seconds = 10;
+    var bar = document.getElementById('progress');
+    var countdown = document.getElementById('countdown');
+
+    bar.style.transitionDuration = seconds + 's';
+
+    // Trigger the shrink on next frame so the transition fires
+    requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+            bar.style.width = '0%';
+        });
+    });
+
+    var interval = setInterval(function () {
+        seconds -= 1;
+        countdown.textContent = seconds;
+        if (seconds <= 0) {
+            clearInterval(interval);
+            window.location.href = '/';
+        }
+    }, 1000);
+</script>
+
+</body>
+</html>

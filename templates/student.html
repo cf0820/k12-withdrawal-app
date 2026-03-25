@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Withdrawal Details | Oro Grande School District</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Oro Grande School District</h1>
+    <span>Student Withdrawal</span>
+</header>
+<div class="accent-bar"></div>
+
+<main>
+    <div class="card">
+        <h2>Withdrawal Details</h2>
+
+        <div class="student-info">
+            <p>Student on File</p>
+            <div class="info-row">
+                <div class="info-item">
+                    <div class="label">Name</div>
+                    <div class="value">{{ stu_name }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Date of Birth</div>
+                    <div class="value">{{ formatted_stu_dob }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="label">Grade</div>
+                    <div class="value">{{ stu_grade }}</div>
+                </div>
+            </div>
+        </div>
+
+        <form action="/submit" method="post">
+            <div class="field">
+                <label for="exit_date">Exit Date</label>
+                <input
+                    type="date"
+                    id="exit_date"
+                    name="exit_date"
+                    value="{{ today }}"
+                    min="{{ min_date }}"
+                    max="{{ max_date }}"
+                    required>
+            </div>
+
+            <div class="field">
+                <label for="exit_reason">Reason for Withdrawal</label>
+                <div class="select-wrap">
+                    <select id="exit_reason" name="exit_reason" required>
+                        <option disabled selected value>— Select a reason —</option>
+                        <option value="160-TransCAPublic">Transferring to a public CA school</option>
+                        <option value="180-TransCAPrivate">Transferring to a private CA school</option>
+                        <option value="200-TransOutOfState">Moving out of state</option>
+                        <option value="240-TransOutOfCountry">Moving out of the U.S.</option>
+                    </select>
+                </div>
+
+                <input type="text" id="reason_for_leaving" name="reason_for_leaving"
+                       placeholder="Can you tell us why you are leaving?">
+            </div>
+
+            <input type="hidden" name="stu_id" value="{{ stu_id }}">
+            <input type="hidden" name="stu_grade" value="{{ stu_grade }}">
+            <input type="hidden" name="stu_name" value="{{ stu_name }}">
+            <input type="hidden" name="schoolcode" value="{{ schoolcode }}">
+            <input type="hidden" name="stu_dob" value="{{ formatted_stu_dob }}">
+
+            <button type="submit">Continue to Review</button>
+        </form>
+
+        <a href="/" class="back-link">← Start over</a>
+    </div>
+</main>
+
+<footer>
+    &copy; Oro Grande School District &mdash; Confidential
+</footer>
+
+<script>
+    document.getElementById('exit_reason').addEventListener('change', function () {
+        var field = document.getElementById('reason_for_leaving');
+        if (this.value === '160-TransCAPublic' || this.value === '180-TransCAPrivate') {
+            field.style.display = 'block';
+            field.required = true;
+        } else {
+            field.style.display = 'none';
+            field.required = false;
+            field.value = '';
+        }
+    });
+</script>
+
+</body>
+</html>

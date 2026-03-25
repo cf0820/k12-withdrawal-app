@@ -1,0 +1,6 @@
+Flask
+requests
+python-dotenv
+gspread
+docxtpl
+docx2pdf

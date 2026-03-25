@@ -1,0 +1,14 @@
+# Secrets and credentials
+*.env
+withdraw.env
+*.json
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Generated output
+merge_outputs/
+
+# macOS metadata
+.DS_Store
