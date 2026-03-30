@@ -71,7 +71,7 @@ The application is deployed on a Windows Server with the following setup:
 - **Waitress** serves the Flask application on `localhost:8080`
 - **IIS** acts as a reverse proxy, handling incoming requests and SSL termination, forwarding traffic to Waitress
 - **NSSM** runs the Waitress server as a Windows service, ensuring the application starts automatically on server reboot
-- **Microsot Word** is installed on the server for headless DOCX to PDF conversion
+- **Microsoft Word** is installed on the server for headless DOCX to PDF conversion
 
 ## Notes
 
